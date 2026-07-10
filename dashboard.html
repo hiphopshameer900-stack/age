@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AEGIS - Live Dashboard Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="brand">
+            <h1>AEGIS</h1>
+            <p>TRUSTED AI HEALTHCARE</p>
+        </div>
+        <ul class="nav">
+            <li class="active" onclick="switchTab('live')">Live Dashboard</li>
+            <li onclick="switchTab('system')">System Infrastructure</li>
+        </ul>
+        <div class="footer">
+            <small>Presented by: Code Healers</small>
+        </div>
+    </div>
+
+    <div class="main">
+        <div id="tab-live">
+            <header>
+                <div>
+                    <h2>Smart Bed Smart Monitor Panel</h2>
+                    <p>Status Indicator: <span id="status" class="status-good">NORMAL / SECURE</span></p>
+                </div>
+                <div class="tagline">"YOUR SILENT GUARDIAN IN CRITICAL CARE"</div>
+            </header>
+
+            <div class="alert" id="alert-banner">🚨 EMERGENCY ALERT BROADCASTED TO DOCTOR & NURSE MOBILE APPS</div>
+
+            <div class="grid">
+                <div class="card" id="card-spo2">
+                    <h3>Oxygen Saturation (MAX30102)</h3>
+                    <div class="val"><span id="spo2">98</span>%</div>
+                </div>
+                <div class="card" id="card-pulse">
+                    <h3>Heart Rate (Pulse Sensor)</h3>
+                    <div class="val"><span id="pulse">72</span> BPM</div>
+                </div>
+                <div class="card">
+                    <h3>Body Temperature</h3>
+                    <div class="val"><span id="temp">36.5</span>°C</div>
+                </div>
+                <div class="card">
+                    <h3>Bed Spatial Anomaly (MPU6050)</h3>
+                    <div class="val" id="motion">Stable Position</div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <strong>Local Simulation Hooks:</strong>
+                <button class="btn btn-normal" onclick="goNormal()">Set Status: Normal</button>
+                <button class="btn btn-alert" onclick="goAlert()">Simulate Midnight Crisis</button>
+            </div>
+        </div>
+
+        <div id="tab-system" style="display:none;">
+            <header>
+                <h2>AEGIS Functional Architecture</h2>
+            </header>
+            <div class="info-box">
+                <h3>Hardware Components</h3>
+                <ul>
+                    <li><strong>ESP32:</strong> Central controller parsing incoming signals</li>
+                    <li><strong>MAX30102:</strong> Reading core oxygen level changes</li>
+                    <li><strong>MPU6050:</strong> Detecting physical shifts or accidental falls</li>
+                </ul>
+                <br>
+                <h3>Data Processing Sequence</h3>
+                <ol>
+                    <li>Physical sensors capture patient telemetry metrics on the smart bed.</li>
+                    <li>ESP32 core parses values and uploads them over Wi-Fi channels to Firebase Cloud.</li>
+                    <li>Scikit-Learn/TensorFlow AI Engine reads stream to evaluate risk parameters.</li>
+                    <li>Emergency notifications are triggered instantly to clinicians if anomalies cross margins.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
